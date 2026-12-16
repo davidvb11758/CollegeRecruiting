@@ -103,6 +103,20 @@ test('a failed send is reported as an error, and the others still go out', async
   assert.deepEqual(out.results.map((r) => r.sent), [false, true])
 })
 
+test('the answer says why Resend refused, without any address', async () => {
+  const res = await handle(
+    post(payload()),
+    ENV,
+    async () => ({ ok: false, status: 422, text: async () => JSON.stringify({ name: 'validation_error', message: 'Invalid `from` field. Got no-reply@bad for parent@example.com' }) }),
+  )
+  const out = await res.json()
+  assert.equal(out.results[0].status, 422)
+  assert.match(out.results[0].error, /^validation_error: Invalid `from` field/)
+  assert.ok(!out.results[0].error.includes('@'), 'no address in the reason')
+  const plain = await handle(post(payload()), ENV, async () => ({ ok: false, status: 500, text: async () => 'oops' }))
+  assert.equal((await plain.json()).results[0].error, 'oops')
+})
+
 test('a network error is a failure, not a crash', async () => {
   const res = await handle(post(payload()), ENV, async () => { throw new Error('offline') })
   assert.equal(res.status, 502)
