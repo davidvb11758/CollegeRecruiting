@@ -9,6 +9,10 @@
 -- WHO IS WHO: everyone who can sign in (role, status, name, team, each athlete's coordinators). Read-only.
 select * from admin.who_is_who;
 
+-- NOTE EMAILS: what the app decided and what the mail function answered (newest first). Read-only.
+-- status: queued / throttled / no_recipient / not_configured / failed. Setup: supabase/functions/send-note-email/README.md
+select * from admin.email_activity order by created_at desc limit 20;
+
 -- CREATE A TEAM (season defaults to the club's; grad_year, team_level and head_coach are optional).
 select * from admin.create_team(team_name => 'Iowa Rockets 17R', grad_year => 2028);
 

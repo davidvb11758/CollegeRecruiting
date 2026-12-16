@@ -11,6 +11,7 @@ College recruiting tracker for Iowa Rockets volleyball athletes and club coordin
 | `supabase/tests/` | SQL tests (pgTAP), including the row-level security tests. |
 | `guides/` | Family guide, coordinator guide, runbook, launch checklist and pilot playbook. |
 | `supabase/admin/` | Admin SQL scripts run in the dashboard (promote staff, assign athletes, disable, export, delete, history). See its README. |
+| `supabase/functions/send-note-email/` | The Edge Function that emails people about new notes (setup in its README). |
 | `supabase/auth-settings.md` | Auth settings that live in the dashboard (sign-in, redirect URLs, Resend SMTP, email wording). |
 | `CollegeInfo/` | Enriched college data files and notes (loaded into the database in WP4). |
 | `.github/workflows/ci.yml` | CI: type-check, lint, tests and build for the app, plus guardrail checks. |

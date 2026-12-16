@@ -680,6 +680,7 @@ Divisions; volleyball positions; major categories (about 25-30: Business, Health
 | Password reset / changed              | Account        | Email                          | Reset request, password change                   |
 | Reminder digest - NOT FOR MVP         | Account email  | Email, daily or weekly         | Overdue steps, due within 7 days, stale colleges |
 | "Your coach updated your information" | Account email  | Email (batched, max 1 per day) | Staff edit                                       |
+| New note (BUILT)                      | Athlete login / assigned coordinators | Email, max 1 per person per athlete per 15 min, no note text | A coordinator or athlete adds a note |
 | In-app badges - NOT FOR MVP           | Athlete        | In-app                         | Overdue count on Home and bottom bar             |
 
 

@@ -29,6 +29,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: The Supabase service key must never be in the app or the repo
         run: |
           if git grep -nIi -e 'service_role' -e 'SUPABASE_SERVICE' -e 'sb_secret_' -- app ':!*.md'; then
@@ -43,5 +46,5 @@ jobs:
         run: |
           bad=$(ls supabase/migrations | grep -Ev '^[0-9]{14}_[a-z0-9_]+\.sql$' || true)
           if [ -n "$bad" ]; then echo "Bad migration names: $bad"; exit 1; fi
-      - name: Backup and restore logic (unit tests)
-        run: node --test scripts/backup-lib.test.mjs
+      - name: Backup and restore logic, and the note email function (unit tests)
+        run: node --test scripts/backup-lib.test.mjs scripts/note-email.test.mjs

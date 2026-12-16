@@ -9,6 +9,7 @@ For the club administrator. Plain steps for the jobs that come up. Nothing here 
 | The app | Cloudflare (Workers & Pages, project `devcollegerecruiting`), built from the `main` branch on GitHub |
 | The database and logins | Supabase project **RocketsDev** (`ewqocjaurrkamkhhwgll`) = DEV, where the pilot runs. PROD (`ivpewjtiwslpjlkfawlt`) stays empty until the pilot is judged a success |
 | Password-reset emails | Resend, connected in Supabase → Authentication → Emails → SMTP Settings (see `supabase/auth-settings.md`) |
+| Note emails | Edge Function `send-note-email` (Supabase) sends through a separate Resend key; the database triggers it. Setup and troubleshooting: `supabase/functions/send-note-email/README.md` |
 | Admin jobs | Functions in the database's `admin` schema (one line each, in `supabase/admin/00_QUICK_CALLS.sql`) and three read-only scripts, run in the Supabase SQL Editor (read `supabase/admin/README.md`) |
 | Backups | `backups/` folder on the administrator's computer (git-ignored, never shared) |
 
@@ -29,6 +30,7 @@ Secrets: the Resend key lives only in the Supabase dashboard. The Supabase servi
 | Delete a family's data | Export first (05), then `admin.delete_athlete(…)`: the first run is only a preview; run it again with `confirm => true` and the email repeated. It also removes their history |
 | See who changed what | `07_list_change_history.sql`, or a coordinator's **History** tab inside the athlete |
 | Who is who | `select * from admin.who_is_who;` |
+| Did a note email go out? | `select * from admin.email_activity order by created_at desc limit 20;` (see the function's README for what each status means) |
 | A family forgot their password | They use *Forgot password*. If email is not working, they cannot reset it themselves: Supabase → Authentication → Users → the person → send a recovery link or set a new password, and tell them privately |
 
 ## Backups (decision P4: manual)

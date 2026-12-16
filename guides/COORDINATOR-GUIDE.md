@@ -32,7 +32,7 @@ Good practice:
 
 - Set a **next step with a due date** on every active college; that is what drives the Home page and the roster's overdue count.
 - Log calls and emails you handle for the athlete; the entry is labelled as yours. An entry can name several coaches (tick each one).
-- Notes are not email: nothing is sent outside the app, and an athlete only sees a note when they open the app. For anything urgent, also text or call the family.
+- When you add a note, the athlete's login gets a short email saying a new note is waiting (the note itself is never in the email, so read and reply in the app). When an athlete writes to you, you get the same kind of email. At most one email per person per athlete every 15 minutes. Emails can land in spam the first time: ask people to mark them "not spam". For anything urgent, also text or call the family.
 - Agree with the family before changing their priorities or stages; they see your changes.
 - The 30-college limit and one open step per college apply to you too; the screen explains if you hit one.
 
