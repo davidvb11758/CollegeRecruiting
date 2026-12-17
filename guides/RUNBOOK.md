@@ -9,11 +9,11 @@ For the club administrator. Plain steps for the jobs that come up. Nothing here 
 | The app | Cloudflare (Workers & Pages, project `devcollegerecruiting`), built from the `main` branch on GitHub |
 | The database and logins | Supabase project **RocketsDev** (`ewqocjaurrkamkhhwgll`) = DEV, where the pilot runs. PROD (`ivpewjtiwslpjlkfawlt`) stays empty until the pilot is judged a success |
 | Password-reset emails | Resend, connected in Supabase → Authentication → Emails → SMTP Settings (see `supabase/auth-settings.md`) |
-| Note emails | Edge Function `send-note-email` (Supabase) sends through a separate Resend key; the database triggers it. Setup and troubleshooting: `supabase/functions/send-note-email/README.md` |
+| Note emails | Edge Function `send-note-email` (Supabase) sends through its own Resend key from `no-reply@recruiting.iowarockets.com`; a database trigger on new notes calls it. Setup, statuses and error meanings: `supabase/functions/send-note-email/README.md` |
 | Admin jobs | Functions in the database's `admin` schema (one line each, in `supabase/admin/00_QUICK_CALLS.sql`) and three read-only scripts, run in the Supabase SQL Editor (read `supabase/admin/README.md`) |
 | Backups | `backups/` folder on the administrator's computer (git-ignored, never shared) |
 
-Secrets: the Resend key lives only in the Supabase dashboard. The Supabase service/secret key is never put in the app, in GitHub, in Cloudflare, or in chat. The only key in the app is the public (publishable) one.
+Secrets: the Resend keys (one for password-reset emails, one for note emails) and the note-email shared secret live only in the Resend and Supabase dashboards. The Supabase service/secret key is never put in the app, in GitHub, in Cloudflare, or in chat. The only key in the app is the public (publishable) one.
 
 ## Everyday jobs
 
@@ -30,7 +30,9 @@ Secrets: the Resend key lives only in the Supabase dashboard. The Supabase servi
 | Delete a family's data | Export first (05), then `admin.delete_athlete(…)`: the first run is only a preview; run it again with `confirm => true` and the email repeated. It also removes their history |
 | See who changed what | `07_list_change_history.sql`, or a coordinator's **History** tab inside the athlete |
 | Who is who | `select * from admin.who_is_who;` |
-| Did a note email go out? | `select * from admin.email_activity order by created_at desc limit 20;` (see the function's README for what each status means) |
+| Did a note email go out? | `select * from admin.email_activity order by created_at desc limit 20;` `queued` with `http_status` 200 = Resend accepted it; `throttled` = the person already got one for that athlete in the last 15 minutes; `no_recipient` = nobody assigned (or the account is off). `http_status` and `detail` are kept only about 6 hours; older rows show blank, and Resend's dashboard (Emails, Logs) has the history. Errors: 401 secrets do not match, 403 key not allowed for the sender's domain, 422 bad `EMAIL_FROM` |
+| A family says note emails do not arrive | Ask them to check spam first. Then look the person up in `admin.email_activity`. Their email is the one they signed up with (`admin.who_is_who`). The note is always in the app even if the email fails |
+| Stop (or restart) note emails | Stop: `delete from private.secret_setting where key in ('email_function_url', 'email_function_secret');` Notes keep working and the log says `not_configured`. Restart: run the insert from step 6 of the function's README |
 | A family forgot their password | They use *Forgot password*. If email is not working, they cannot reset it themselves: Supabase → Authentication → Users → the person → send a recovery link or set a new password, and tell them privately |
 
 ## Backups (decision P4: manual)
@@ -83,7 +85,7 @@ Free Supabase projects **pause after a week with no activity**. During the pilot
 | Situation | Do this |
 |---|---|
 | Someone may have seen another family's data | Switch the accounts involved off (`admin.set_account_status`), note times and what was seen, run `07_list_change_history.sql`, check Supabase logs for the period, and ask for help. The database tests (`npm run db:test`) prove the access rules; a leak would mean a bug to fix |
-| A password or key was exposed (chat, email, screenshot) | Rotate it now: Resend key (Resend dashboard, then Supabase SMTP settings); Supabase keys (Project Settings → API Keys, create a new publishable key and update Cloudflare); database password (Project Settings → Database). Never paste the new value anywhere but the dashboard that needs it |
+| A password or key was exposed (chat, email, screenshot) | Rotate it now: Resend key (Resend dashboard, then Supabase SMTP settings for password reset, or Supabase → Edge Functions → Secrets `RESEND_API_KEY` for note emails); Supabase keys (Project Settings → API Keys, create a new publishable key and update Cloudflare); database password (Project Settings → Database). Never paste the new value anywhere but the dashboard that needs it |
 | A coordinator or family member left the club | Switch the account off (`admin.set_account_status`). Delete it later with `admin.delete_athlete` if asked |
 | The site shows "Something went wrong" | Reload; check Cloudflare Deployments for a bad build and roll back; check Supabase status |
 | Sign-up fails for a family | Check the code (not case sensitive) and that the acknowledgement box is ticked. Re-enter the code with `insert ... on conflict` above if it was never set |

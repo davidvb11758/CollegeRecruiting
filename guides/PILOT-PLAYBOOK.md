@@ -51,7 +51,7 @@ Work through `LAUNCH-CHECKLIST.md` until every box is ticked and dated, then:
 
 **Coordinator briefing (30 minutes).** Use `COORDINATOR-GUIDE.md`.
 
-1. (5 min) What the app is for, and what it is not (no scholarships promised; no emails sent to colleges).
+1. (5 min) What the app is for, and what it is not (no scholarships promised; no emails sent to colleges; the app's only emails are new-note alerts and password resets to your own people).
 2. (10 min) Sign in on the projector or a phone: roster, open an athlete, edit a field, add a next step. Everything is labelled with their name.
 3. (5 min) Shared college data: correct a coach email, mark verified. It changes the page for every athlete.
 4. (5 min) Limits: assigned athletes only; do not share exports; how to report a problem.

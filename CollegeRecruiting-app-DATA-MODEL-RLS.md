@@ -361,7 +361,7 @@ Create three test accounts (athlete A, athlete B, staff assigned to A only) plus
 | 1 | **How many colleges?** | **Settled:** 1,662 programs (Section 1). |
 | 2 | **UNITID conflicts** | **Settled:** corrected by the owner; unique now. Three owner-assigned campus ids. |
 | 3 | **Search filters: distance, size, major** | **Settled:** enrichment done. Size, setting, selectivity and major are in the pilot; **distance is not**. |
-| 4 | **Email** | **Settled:** no digest and no coach-update email; Home still lists overdue steps; password-reset email stays (Resend); no email confirmation at sign-up. |
+| 4 | **Email** | **Settled:** no digest and no coach-update email; Home still lists overdue steps; password-reset email stays (Resend); one later addition: an email alert for each new note (no note text in it); no email confirmation at sign-up. |
 | 5 | **How staff get linked to athletes** | **Settled:** admin assigns in the dashboard (pilot). |
 | 6 | **Competitiveness preference:** multi-select of the six bands; boundary rule | **Settled:** exactly 10% belongs to the better band; bands use position in the division's ranked list (rank gaps ignored). Programs with no rank get no band. |
 | 7 | **Massey rank and rating** | Rank to `division_rank` (needed for bands); rating stored but unused; Tier ignored. |

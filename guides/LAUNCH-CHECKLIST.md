@@ -15,6 +15,14 @@
 - [ ] The shared sign-up code is set, and a new sign-up with a wrong code is refused.
 - [ ] The Resend key and database password exist only in their own dashboards (not in chat, files or the repo).
 
+## Note emails
+
+- [x] The trigger, the 15-minute limit, the "a mail error never blocks a note" rule and the log are tested. Re-run: `npm run db:test` (file `68_note_email`) and `npm run test:scripts` (the function).
+- [x] Confirmed working on DEV by the administrator (Dec 2026).
+- [ ] Resend domain `recruiting.iowarockets.com` verified, `EMAIL_FROM` is `Rockets College Recruiting <no-reply@recruiting.iowarockets.com>`, and the Resend key is allowed for that domain.
+- [ ] On PROD at go-live, repeat the setup in `supabase/functions/send-note-email/README.md`: push the migration, deploy the function, set the four function secrets (new random `EMAIL_WEBHOOK_SECRET`; `APP_URL` is the live address), run the `secret_setting` insert with PROD's own function address, then add a note each way and check `admin.email_activity`.
+- [ ] Tell families and coordinators to mark the first email "not spam" (the guides say so).
+
 ## Backups and recovery
 
 - [x] Export and restore rehearsal built and proved on DEV: `npm run backup:data`, then `npm run backup:check -- backups/<folder>`. The first rehearsal restored all 24 tables identically; a deliberately damaged copy was detected.

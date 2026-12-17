@@ -25,18 +25,19 @@ One page for athletes and parents. Works on a phone; add the site to your home s
   - **Activity**: **Log** every email, call, text, camp or visit, with the date. If you wrote to or spoke with several coaches (for example you emailed the head coach and copied the assistant), tick all of them. Flag "I need to follow up" to set a next step. Entries marked *Automatic* (stage changes, added or removed colleges) are written by the app and cannot be edited. Entries *added by your coordinator* are labelled so you know who wrote them.
   - **Contacts**: the coaches' details, plus contacts you add yourself (only you and your coordinators see those).
 - Every college can have **one next step** with a due date (for example "Email Coach Lee, due Friday"). When you finish it, the app offers to log it and set the next one.
-- **Notes**: tap **Send a note or question to your coordinator** on Home (or **More → Notes to my coordinator**). Your coordinators see it on their home screen until they dismiss it, and they can write back. A new note from a coordinator appears at the top of your Home until you tap **Dismiss** (it stays in the conversation). You also get a short email at the address you signed up with saying a new note is waiting; the note itself is not in the email, so open the app to read and reply. (The first one may land in spam: mark it "not spam".)
+- **Notes**: tap **Send a note or question to your coordinator** on Home (or **More → Notes to my coordinator**). Your coordinators see it on their home screen until they dismiss it, and they can write back. A new note from a coordinator appears at the top of your Home until you tap **Dismiss** (it stays in the conversation). Each time a coordinator adds a note, you also get a short email at the address you signed up with, from `no-reply@recruiting.iowarockets.com`. It only says a note is waiting; the note itself is not in the email, so open the app to read and reply. You get at most one email every 15 minutes about the same conversation. If it does not arrive, check your spam folder and mark it "not spam".
 - **Home** shows what needs attention: overdue steps, steps due this week, colleges with no contact for 21 days, and recent activity.
 
 ## 4. Who can see what
 
 - Your club coordinators can see and edit your profile, list, log and notes. Their name is recorded on anything they change, and you see "added by <name>".
-- Other families cannot see your information. College coaches cannot see it either: the app does not send anything to colleges. You contact coaches yourself, by email or phone.
+- Other families cannot see your information. College coaches cannot see it either: the app does not send anything to colleges. Its only emails go to you and your coordinators (new-note alerts and password resets). You contact coaches yourself, by email or phone.
 - Do not share your password. Sign out on shared devices (**More → Sign out**).
 
 ## 5. If something goes wrong
 
 - **Forgot your password**: on the sign-in page, tap *Forgot password* and follow the email. If no email arrives, ask your coordinator.
+- **No email about a new note**: check your spam folder and mark `no-reply@recruiting.iowarockets.com` as "not spam". The note is always in the app, under **Home** or **More → Notes to my coordinator**, even if the email never arrives. Emails go to the address you signed up with.
 - **Change password**: More → Change password.
 - **"Your session ended"**: sign in again; nothing is lost.
 - **A page will not load**: check your connection and tap *Try again*; if it keeps failing, reload the page.

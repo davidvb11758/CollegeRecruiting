@@ -11,14 +11,14 @@ Who decides what: the trigger `private.notify_note_email()` (migration `20261216
 
 ## One-time setup (per environment: DEV now, PROD at go-live)
 
-1. **Resend**: the club's domain must be verified (the launch checklist item for password reset is the same step). Create a **new API key** for this function (separate from the one used for Supabase's own auth emails, so either can be rotated alone).
+1. **Resend** (sign in at resend.com with Google): the sending domain must show **Verified** under Domains. The club uses `recruiting.iowarockets.com`. Create a **new API key** for this function (Sending access, **Domain = that same domain** or All domains), separate from the one used for Supabase's own auth emails, so either can be rotated alone. The key is shown only once.
 2. **Pick a secret**: any long random string (for example 40+ characters). Call it `<SECRET>`.
 3. **Function secrets** (Supabase dashboard → Edge Functions → Secrets, or `npx supabase secrets set NAME=value --project-ref <ref>`):
 
    | Name | Value |
    |---|---|
    | `RESEND_API_KEY` | the new Resend key |
-   | `EMAIL_FROM` | `Rockets College Recruiting <no-reply@your-verified-domain>` |
+   | `EMAIL_FROM` | `Rockets College Recruiting <no-reply@recruiting.iowarockets.com>` (display name, then one address in angle brackets, on the verified domain; no quote marks; a gmail.com address cannot be used) |
    | `APP_URL` | the live address of the app, no trailing slash (the Cloudflare URL) |
    | `EMAIL_WEBHOOK_SECRET` | `<SECRET>` |
 
@@ -44,6 +44,23 @@ Who decides what: the trigger `private.notify_note_email()` (migration `20261216
    `status`: `queued` (handed to the function; `http_status` 200 means Resend accepted it), `throttled` (inside the 15 minutes), `no_recipient` (nobody assigned, or the account is switched off), `not_configured`, `failed` (see `detail`). The function's answer is kept for about six hours; Resend's dashboard keeps the full history.
 
 Never put the Resend key or the secret in the app, in git, or in chat. If either is exposed, rotate it (new Resend key → `supabase secrets set`; new secret → function secret and the `secret_setting` row).
+
+## What the log statuses and errors mean
+
+| You see | Meaning and fix |
+|---|---|
+| `queued`, `http_status` 200 | Resend accepted the email. `queued` is the final status: it does not change to "sent" |
+| `throttled` | The person already got an email for that athlete in the last 15 minutes. No email, by design. Note: a `queued` row counts even if its send failed |
+| `no_recipient` | Nobody to tell: an athlete with no assigned coordinator, or the accounts are switched off |
+| `not_configured` | The two `secret_setting` rows (step 6) are missing |
+| `failed` | The trigger itself hit an error; see `detail` |
+| `http_status` 401 | The secret in the `secret_setting` row differs from the function secret `EMAIL_WEBHOOK_SECRET` (copy it again, exactly) |
+| `http_status` 403, "API key is not authorized to send emails from ..." | The Resend key's domain differs from the domain in `EMAIL_FROM`. Make the key, the verified domain and `EMAIL_FROM` all name the same domain; create a new key if needed and update `RESEND_API_KEY` |
+| `http_status` 422 | Resend rejected the request. Usually `EMAIL_FROM` is malformed (for example two `@` signs) |
+| `http_status` 500, "function is not configured" | One of the four function secrets is missing |
+| `http_status` and `detail` blank on older rows | Normal. `pg_net` keeps the function's answer for only about 6 hours. Resend's dashboard (Emails, Logs) keeps the history |
+
+Emails may land in spam the first time. Ask people to mark `no-reply@recruiting.iowarockets.com` as "not spam".
 
 ## Adding another email later
 

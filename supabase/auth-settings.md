@@ -29,6 +29,7 @@ Supabase's built-in sender only mails project members and is limited to a few em
    - Host `smtp.resend.com`, port `465`, username `resend`, password = the Resend API key
    - Sender address on the verified domain (for example `no-reply@<your-domain>`), sender name `Rockets College Recruiting`
 3. Never put the Resend key in the app or in git.
+4. The club's sending domain in Resend is `recruiting.iowarockets.com`, so the sender is `no-reply@recruiting.iowarockets.com`.
 
 ## 4. Email template wording (Authentication → Emails → Templates)
 
@@ -51,3 +52,7 @@ Supabase's built-in sender only mails project members and is limited to a few em
 - Sign up with the pilot code → you land on "Create your athlete profile" with no email step.
 - "Forgot your password?" → the email arrives → the link opens "Choose a new password" → saving signs you in.
 - Sign up with a wrong code → "We could not create the account. Check the sign-up code and try again."
+
+## 6. Note emails are separate
+
+The "you have a new note" emails do **not** use these Supabase email settings. They are sent by the `send-note-email` Edge Function with its own Resend key and the same verified domain. Setup and troubleshooting: `supabase/functions/send-note-email/README.md`.

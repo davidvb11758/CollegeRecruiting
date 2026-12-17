@@ -680,7 +680,7 @@ Divisions; volleyball positions; major categories (about 25-30: Business, Health
 | Password reset / changed              | Account        | Email                          | Reset request, password change                   |
 | Reminder digest - NOT FOR MVP         | Account email  | Email, daily or weekly         | Overdue steps, due within 7 days, stale colleges |
 | "Your coach updated your information" | Account email  | Email (batched, max 1 per day) | Staff edit                                       |
-| New note (BUILT)                      | Athlete login / assigned coordinators | Email, max 1 per person per athlete per 15 min, no note text | A coordinator or athlete adds a note |
+| New note - BUILT | The athlete's login, or the athlete's assigned coordinators | Email: names the sender and links to the note, never includes the note text; max 1 per person per athlete per 15 minutes | A coordinator or an athlete adds a note |
 | In-app badges - NOT FOR MVP           | Athlete        | In-app                         | Overdue count on Home and bottom bar             |
 
 
@@ -724,7 +724,7 @@ Divisions; volleyball positions; major categories (about 25-30: Business, Health
 | D2  | Should staff be able to leave **private notes** the athlete cannot see?                      | Not in the MVP. Everything staff add is visible, which is simpler and safer for minors. - ANSWER: agreed.                                                                                                                                                                                    |
 | D3  | How many colleges to load for the pilot?                                                     | All D-I through NAIA you can verify, or at least every program within a day's drive of Iowa plus the top 150 nationally; allow athlete-added colleges for the rest. ANSWER - about 5000 colleges (all divisions)                                                                             |
 | D4  | Can staff add/edit master college coach contacts (crowd-sourced) or only admins?             | Admin only at first, with staff able to submit corrections; revisit after the pilot. - ANSWER: Club Staff (college recruiting coordinators) can edit master college info.                                                                                                                    |
-| D5  | Email digest vs. push: is email enough for the pilot?                                        | Yes. Push comes later. - ANSWER: Postpone any email activity to later phase.                                                                                                                                                                                                                 |
+| D5  | Email digest vs. push: is email enough for the pilot?                                        | Yes. Push comes later. - ANSWER: Postpone any email activity to later phase. UPDATE (Dec 2026): the new-note email was built (Section 7); the digest and other emails stay postponed.                                                                                                                                                                                                                 |
 | D6  | Who assigns each program a **competitiveness tier** to match "how competitive I want to be"? | Admin/coordinators assign a simple 4-level tier from last season's record and conference; use it only for filtering in the MVP. - ANWER: Each college will have a RANK within their division. This is the criteria for competiveness: Top 10%, 10%-20%, 20%-30%, 30%-40%, 40%-50%, 50%-rest. |
 | D7  | Is the **shareable profile link** really out of the MVP?                                     | Out for now. It is small to add later; the profile data above already supports it. - - ANSWER: agreed.                                                                                                                                                                                       |
 | D8  | Cap on college list: 30 hard limit?                                                          | Yes, 30 (configurable).                                                                                                                                                                                                                                                                      |
@@ -868,7 +868,7 @@ Page numbers refer to Section 5. **Pilot** = built for the pilot. **Simplified**
 - Analytics events (use Supabase logs and weekly check-ins instead).
 - Account lockout after 5 failed attempts and the 2-hour staff session timeout (Supabase defaults apply).
 - CAPTCHA and email confirmation at sign-up (a shared pilot code is used instead).
-- All email beyond sign-in verification and password reset (digest, "coach updated" email), per D5.
+- All email beyond sign-in verification, password reset and new-note alerts (digest, "coach updated" email), per D5. The new-note email was added after D5 (see Section 7).
 - Username sign-in (option; email sign-in is acceptable for the pilot).
 - Distance-from-home filter.
 
